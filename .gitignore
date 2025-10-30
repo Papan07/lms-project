@@ -23,7 +23,24 @@ yarn-debug.log*
 yarn-error.log*
 
 # Local env files
-.env*.local
+.env./components/sections/LoginForm.js
+ReactServerComponentsError:
+
+You're importing a component that needs useState. It only works in a Client Component but none of its parents are marked with "use client", so they're Server Components by default.
+Learn more: https://nextjs.org/docs/getting-started/react-essentials
+
+   ,-[/Users/papannamasudra/Desktop/lms-project-1/components/sections/LoginForm.js:1:1]
+ 1 | import { useState } from 'react'
+   :          ^^^^^^^^
+ 2 | import Input from '../ui/Input'
+ 3 | import Button from '../ui/Button'
+   `----
+
+Maybe one of these should be marked as a client entry with "use client":
+  ./components/sections/LoginForm.js
+  ./components/index.js
+  ./app/page.js
+This error occurred during the build process and can only be dismissed by fixing the error.
 
 # Vercel
 .vercel
